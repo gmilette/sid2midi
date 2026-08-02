@@ -48,6 +48,55 @@ The emulator binary compiles automatically the first time you run a conversion. 
 cd src && make          # or: cc -O2 -DNMOS6502 -o harness harness.c fake6502.c
 ```
 
+## Quick start
+
+Grab a tune, look at what's inside it, and convert it — start to finish:
+
+```bash
+# 1. Get a SID (any file from HVSC works; this is just an example path)
+curl -O https://hvsc.c64.org/download/C64Music/MUSICIANS/H/Hubbard_Rob/Commando.sid
+
+# 2. See what's in it
+python3 sid2midi.py info Commando.sid
+
+# 3. Convert everything to MIDI (and render audio previews)
+python3 sid2midi.py convert Commando.sid --wav
+
+# 4. Your files are in ./out
+ls out
+```
+
+**Example output**
+
+```console
+$ python3 sid2midi.py info tune.sid
+      name: Example Tune
+    author: Some Composer
+  released: 1987 Some Publisher
+     magic: PSID
+   version: 2
+     songs: 4
+     start: 1
+      load: 1000  init: 1000  play: 1003
+```
+
+```console
+$ python3 sid2midi.py convert tune.sid --wav
+building harness: cc -O2 -DNMOS6502 -o src/harness src/harness.c src/fake6502.c
+subtune  1:  212 notes -> out/tune_subtune01.mid  + tune_subtune01.wav
+subtune  2:   88 notes -> out/tune_subtune02.mid  + tune_subtune02.wav
+subtune  3:    6 notes -> out/tune_subtune03.mid  + tune_subtune03.wav
+subtune  4: silent/empty, skipped
+```
+
+Just want one track? Pass its number (1-based) — handy once `info` tells you the subtune count:
+
+```bash
+python3 sid2midi.py convert tune.sid -s 2 -o my_midis
+```
+
+Then open the resulting `.mid` in any DAW or notation editor (Logic, Ableton, MuseScore, GarageBand) and remap the three voices to whatever instruments you like.
+
 ## Usage
 
 Show a file's header and subtune count:

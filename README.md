@@ -171,3 +171,6 @@ The glue code (`harness.c`, `sid2midi.py`) is provided under the same terms for 
 - Mike Chambers and the `omarandlorraine/fake6502` maintainers for the 6502 core.
 - The HVSC team for preserving C64 music.
 - The SID file format and PSID specification.
+
+## AI note
+- Thank you Claude for writing all this code and documentation.

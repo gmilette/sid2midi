@@ -2,28 +2,6 @@
 
 Convert Commodore 64 **SID** music files to **MIDI** (with optional WAV previews).
 
-A SID file isn't a score — it's 6502 machine code plus a player routine that writes to the SID chip's registers about 50 times a second. `sid2midi` runs that player on an emulated 6502, logs the register writes frame by frame, and reconstructs MIDI notes from the oscillator frequency and gate transitions of each of the chip's three voices. It handles multi-subtune files and trims endless loops down to intro-plus-one-loop.
-
----
-
-## Features
-
-- Plays the real player routine on an emulated 6502 (no guesswork about note tables).
-- Per-voice note reconstruction from frequency + gate, across all three SID voices.
-- Multi-subtune support — convert one subtune or the whole file at once.
-- Loop detection to avoid emitting endless repeats.
-- Optional SID-style WAV render so you can audition a subtune without a player.
-- Self-contained: the emulator core builds itself on first run.
-
-## How it works
-
-```
-SID file ──▶ 6502 emulator runs init once, then play() once per PAL frame
-         ──▶ every write to $D400–$D418 is captured per frame
-         ──▶ frequency → pitch, gate 0→1/1→0 → note on/off, per voice
-         ──▶ loop trim ──▶ MIDI (3 tracks) [+ optional WAV]
-```
-
 ## Requirements
 
 - A C compiler (`cc`, `clang`, or `gcc`) — used once to build the emulator core. On macOS this comes with the Xcode command-line tools; on Debian/Ubuntu, `build-essential`.
@@ -40,12 +18,6 @@ pip install -r requirements.txt
 git clone https://github.com/<you>/sid2midi.git
 cd sid2midi
 pip install -r requirements.txt
-```
-
-The emulator binary compiles automatically the first time you run a conversion. To build it yourself:
-
-```bash
-cd src && make          # or: cc -O2 -DNMOS6502 -o harness harness.c fake6502.c
 ```
 
 ## Quick start
@@ -162,14 +134,13 @@ requirements.txt
 
 ## Attribution and license
 
-The 6502 core in `src/fake6502.c` / `src/fake6502.h` is **Fake6502** by Mike Chambers (2011), from the maintained fork at <https://github.com/omarandlorraine/fake6502>, licensed under the **GNU General Public License v2.0**. Because the emulator binary links this core, the compiled `harness` is covered by the GPL v2.
+The 6502 core in `src/fake6502.c` / `src/fake6502.h` is **Fake6502** by Mike Chambers (2011), from the maintained fork at <https://github.com/omarandlorraine/fake6502>, licensed under the **GNU General Public License v2.0**. 
 
-The glue code (`harness.c`, `sid2midi.py`) is provided under the same terms for simplicity. If you redistribute the combined tool, honor the GPL v2.
+The glue code (`harness.c`, `sid2midi.py`) is provided under the same terms for simplicity.
 
 ## Acknowledgments
 
 - Mike Chambers and the `omarandlorraine/fake6502` maintainers for the 6502 core.
-- The HVSC team for preserving C64 music.
 - The SID file format and PSID specification.
 
 ## AI note
